@@ -102,7 +102,7 @@ export default function GadgetoCaseStudyPage() {
           </p>
           <p className="mt-5 text-sm text-slate-500">
             Written by{' '}
-            <Link href="/about" className="text-slate-300 hover:text-white">
+            <Link href="/contact" className="text-slate-300 hover:text-white">
               {founder.name}
             </Link>
             , {founder.jobTitle} · Published{' '}

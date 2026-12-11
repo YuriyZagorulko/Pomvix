@@ -4,7 +4,6 @@ import { Hero } from '@/components/hero';
 import { Section } from '@/components/section';
 import { ServiceCards } from '@/components/cards';
 import { CaseStudyCards } from '@/components/case-study-cards';
-import { FounderCard } from '@/components/founder-card';
 import { pageJsonLd, pageMetadata, withAbsoluteTitle } from '@/lib/seo';
 import { businessFacts } from '@/lib/site';
 
@@ -106,17 +105,9 @@ export default function Home() {
           See all technologies and when we use them <ArrowRight size={15} aria-hidden="true" />
         </Link>
       </Section>
-      <Section eyebrow="Who builds your software" title="An independent studio, led directly.">
-        <p className="mb-10 max-w-3xl leading-8 text-slate-400">
-          Pomvix is an independent software development studio operated directly by its Founder
-          &amp; Lead Engineer. We work with businesses in {businessFacts.markets}.
-        </p>
-        <FounderCard showAboutLink />
-      </Section>
       <Section
         eyebrow="For agencies"
         title="Development support for digital, SEO and design agencies."
-        className="border-y border-white/[.06] bg-white/[.015]"
       >
         <p className="max-w-3xl leading-8 text-slate-400">
           Agencies can bring Pomvix in as a white-label development partner: you keep the client

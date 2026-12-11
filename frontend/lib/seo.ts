@@ -147,7 +147,7 @@ export function founderJsonLd() {
     name: founder.name,
     jobTitle: founder.jobTitle,
     image: getSiteUrl(founder.photo),
-    url: getSiteUrl('/about'),
+    url: getSiteUrl('/contact'),
     sameAs: [founder.linkedIn],
     worksFor: { '@id': `${siteConfig.url}#organization` },
   };

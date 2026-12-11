@@ -2,10 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Check, Mail } from 'lucide-react';
 import { Section } from '@/components/section';
-import { FounderCard } from '@/components/founder-card';
 import { CaseStudyCards } from '@/components/case-study-cards';
 import { pageMetadata } from '@/lib/seo';
-import { businessFacts, founder, getSiteUrl, siteConfig } from '@/lib/site';
+import { getSiteUrl, siteConfig } from '@/lib/site';
 
 const path = '/for-agencies';
 const title = 'White-Label Development Partner for Agencies';
@@ -292,25 +291,7 @@ export default function ForAgencies() {
         </p>
       </Section>
 
-      <Section eyebrow="Who you work with" title="The engineer behind the work.">
-        <FounderCard showAboutLink>
-          <p>
-            {founder.name} founded Pomvix and leads every project directly. He has{' '}
-            {founder.experience} of experience in commercial software development, across front
-            ends, backends, and the systems that connect them.
-          </p>
-          <p>
-            We work with agencies in {businessFacts.markets}, invoice in {businessFacts.currencies},
-            and reply {businessFacts.responseTime}.
-          </p>
-        </FounderCard>
-      </Section>
-
-      <Section
-        eyebrow="Our work"
-        title="An example of what we build."
-        className="border-y border-white/[.06] bg-white/[.015]"
-      >
+      <Section eyebrow="Our work" title="An example of what we build.">
         <p className="max-w-3xl leading-8 text-slate-400">
           Gadgeto is Pomvix’s own e-commerce platform, built independently and not for a client. It
           shows the kind of engineering we deliver: supplier imports, catalog normalization, and
