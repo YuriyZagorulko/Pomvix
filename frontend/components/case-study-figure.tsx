@@ -28,12 +28,12 @@ export function CaseStudyFigure({
   }
 
   const src = gadgetoCaseStudyPublicPath(spec.filename);
-  const aspectClass = spec.aspectRatio === '16/9' ? 'aspect-video' : 'aspect-[16/10]';
 
   return (
     <figure className={className}>
       <div
-        className={`relative ${aspectClass} overflow-hidden rounded-[14px] border border-white/[.08] bg-white/[.02]`}
+        className="relative overflow-hidden rounded-[14px] border border-white/[.08] bg-white/[.02]"
+        style={{ aspectRatio: `${spec.width} / ${spec.height}` }}
       >
         <Image
           src={src}

@@ -2,7 +2,7 @@ export type FaqGroup = { title: string; items: { question: string; answer: strin
 
 export const faqGroups: FaqGroup[] = [
   {
-    title: 'Hiring',
+    title: 'Starting a project',
     items: [
       {
         question: 'What does Pomvix help businesses build?',
@@ -10,24 +10,24 @@ export const faqGroups: FaqGroup[] = [
           'Pomvix builds custom web applications, SaaS products, MVPs, AI-enabled workflows, and backend systems for teams with a clear product or operational need.',
       },
       {
-        question: 'Do you work with US businesses?',
+        question: 'Which markets do you work with?',
         answer:
-          'Yes. Pomvix works remotely with US businesses, founders, and product teams and structures communication around their working hours and decision cadence.',
+          'Pomvix works remotely with businesses, founders, and product teams in the United States and Western Europe. Invoicing is in USD or EUR.',
       },
       {
-        question: 'Can you join an existing team?',
+        question: 'Do you work with agencies?',
         answer:
-          'Yes. We can deliver a defined capability or provide product and engineering capacity inside an existing team.',
+          'Yes. Pomvix can work as a white-label development partner for digital, SEO, and design agencies. The agency keeps the client relationship, and responsibilities are agreed before each project. See the For Agencies page for details.',
       },
       {
         question: 'What should we include in an initial inquiry?',
         answer:
-          'Share the business goal, users, current situation, desired timing, and any existing product or technical context. A rough description is enough to start.',
+          'Share the business goal, users, current situation, desired timing, and any existing product or technical context. A rough description is enough to start. We reply within one business day.',
       },
       {
         question: 'Do you sign confidentiality agreements?',
         answer:
-          'Confidentiality and information handling can be discussed as part of the engagement and your project requirements.',
+          'Confidentiality arrangements, including an NDA, can be discussed and agreed before a project starts.',
       },
     ],
   },
@@ -67,32 +67,17 @@ export const faqGroups: FaqGroup[] = [
     ],
   },
   {
-    title: 'Pricing and timeline',
+    title: 'Pricing and planning',
     items: [
       {
         question: 'How is software development priced?',
         answer:
-          'Pricing depends on scope clarity, team shape, technical risk, integrations, and the level of ongoing support. We discuss those factors before proposing an engagement.',
-      },
-      {
-        question: 'Do you offer fixed-scope projects?',
-        answer:
-          'Yes. Fixed Scope works best when the outcome and boundaries can be described clearly after discovery.',
-      },
-      {
-        question: 'What is Dedicated Team engagement?',
-        answer:
-          'It is an integrated product and engineering group that works with your team over a longer delivery period.',
-      },
-      {
-        question: 'What is Staff Augmentation?',
-        answer:
-          'It adds focused product or engineering capability to your current team while your organization retains overall product ownership.',
+          'Pricing is agreed individually for each project. It depends on scope clarity, technical risk, and integrations. We discuss those factors before proposing anything.',
       },
       {
         question: 'How long does a typical project take?',
         answer:
-          'Focused projects commonly take four to sixteen weeks, but timeline depends on workflow complexity, integrations, validation, and risk.',
+          'There is no standard duration. A delivery plan is agreed once the scope is defined, because timing depends on workflow complexity, integrations, validation, and risk.',
       },
       {
         question: 'Can the scope change during development?',
@@ -107,12 +92,12 @@ export const faqGroups: FaqGroup[] = [
       {
         question: 'How involved does our team need to be?',
         answer:
-          'Your domain context and feedback are important. We agree on a practical cadence so decisions happen quickly without creating unnecessary meetings.',
+          'Your domain context and feedback are important. Progress reviews follow a schedule agreed for each project, so decisions happen quickly without unnecessary meetings.',
       },
       {
         question: 'What happens after launch?',
         answer:
-          'We can provide support, fixes, product iterations, performance work, and architecture planning according to the engagement.',
+          'Any work after launch, such as fixes, iterations, or performance work, is discussed and agreed for each project.',
       },
       {
         question: 'Can you work with our stakeholders?',
@@ -127,7 +112,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: 'Who owns the code and product work?',
         answer:
-          'Ownership and handoff terms are defined in the engagement agreement. We aim to leave your team with understandable, maintainable work.',
+          'Ownership and handoff terms are agreed for each project before work starts. We aim to leave you with understandable, maintainable work.',
       },
     ],
   },
@@ -136,18 +121,17 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         question: 'Which frontend technologies do you use?',
-        answer:
-          'We commonly use React, Next.js, TypeScript, and Tailwind CSS when they fit the application and team.',
+        answer: 'We use React, Next.js, and TypeScript for web interfaces and applications.',
       },
       {
         question: 'Which backend technologies do you use?',
         answer:
-          'We commonly use Python with FastAPI, Node.js with TypeScript, PostgreSQL, REST APIs, and containerized delivery.',
+          'We build backends in Python with FastAPI or Django, with PostgreSQL, Redis, and Celery, delivered with Docker and CI/CD.',
       },
       {
         question: 'Do you build cloud applications?',
         answer:
-          'Yes. We can prepare and support containerized cloud deployments while keeping operational responsibilities explicit.',
+          'Yes. We deploy containerized applications with Docker, on AWS or on self-hosted servers managed with Coolify, keeping operational responsibilities explicit.',
       },
       {
         question: 'Do you use microservices by default?',
@@ -187,7 +171,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: 'How do you protect private AI data?',
         answer:
-          'We design approved data flows, access controls, retrieval boundaries, and provider choices around your security requirements.',
+          'We design approved data flows, access controls, and retrieval boundaries around your security requirements. Where data should not leave your infrastructure, open models can run on your own servers with Ollama.',
       },
       {
         question: 'Can you modernize an AI or SaaS prototype?',

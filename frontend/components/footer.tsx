@@ -6,7 +6,7 @@ const serviceLinks = [
   { label: 'AI Development', href: '/services/ai-development' },
   { label: 'SaaS Development', href: '/services/saas-development' },
   { label: 'MVP Development', href: '/services/mvp-development' },
-  { label: 'Web Development', href: '/services/web-development' },
+  { label: 'Custom Web Development', href: '/services/web-development' },
   { label: 'Backend Development', href: '/services/backend-development' },
 ];
 
@@ -16,6 +16,7 @@ const companyLinks = [
   { label: 'FAQ', href: '/faq' },
   { label: 'Technologies', href: '/technologies' },
   { label: 'Case studies', href: '/case-studies' },
+  { label: 'For agencies', href: '/for-agencies' },
   { label: 'Contact', href: '/contact' },
 ];
 
@@ -28,7 +29,8 @@ export function Footer() {
             <Image src="/logo.png" alt="Pomvix" width={124} height={90} className="h-8 w-auto" />
           </div>
           <p className="max-w-xs text-sm leading-7 text-slate-400">
-            We build AI products, SaaS platforms, and custom software for ambitious businesses.
+            Pomvix is a software development studio building custom web applications, SaaS
+            platforms, AI-powered features, and backend systems for businesses.
           </p>
           <span className="mt-6 block text-xs text-slate-500">© 2026 Pomvix</span>
         </div>

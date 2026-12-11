@@ -1,9 +1,28 @@
 import type { Metadata } from 'next';
-import { getSiteUrl, siteConfig } from '@/lib/site';
+import { founder, getSiteUrl, siteConfig } from '@/lib/site';
 import type { Service } from '@/lib/services';
 
-export function pageMetadata(title: string, description: string, path: string): Metadata {
+/**
+ * The sitewide share image. logo.png is stored as WebP data; its real size is
+ * 1308×487, so the declared dimensions match the file.
+ */
+const defaultShareImage = {
+  url: getSiteUrl('/logo.png'),
+  width: 1308,
+  height: 487,
+  alt: 'Pomvix — software development studio',
+};
+
+export type ShareImage = { url: string; width: number; height: number; alt: string };
+
+export function pageMetadata(
+  title: string,
+  description: string,
+  path: string,
+  shareImage: ShareImage = defaultShareImage,
+): Metadata {
   const url = getSiteUrl(path);
+  const image = { ...shareImage, url: getSiteUrl(shareImage.url) };
   return {
     title,
     description,
@@ -16,22 +35,24 @@ export function pageMetadata(title: string, description: string, path: string): 
       type: 'website',
       siteName: siteConfig.name,
       locale: 'en_US',
-      images: [
-        {
-          url: getSiteUrl('/logo.png'),
-          width: 1200,
-          height: 630,
-          alt: 'Pomvix software development studio',
-        },
-      ],
+      images: [image],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${title} — Pomvix`,
       description,
-      images: [getSiteUrl('/logo.png')],
+      images: [image.url],
     },
   };
+}
+
+/**
+ * Use a title exactly as given, bypassing the layout's "%s — Pomvix" template.
+ * Needed for the homepage (the template does not apply to the root segment) and
+ * for titles that already contain the brand.
+ */
+export function withAbsoluteTitle(metadata: Metadata, title: string): Metadata {
+  return { ...metadata, title: { absolute: title } };
 }
 
 export function serviceJsonLd(service: Service) {
@@ -48,6 +69,7 @@ export function serviceJsonLd(service: Service) {
         // Reference the single sitewide Organization entity declared in app/layout.tsx
         // instead of re-declaring a provider node on every service page.
         provider: { '@id': `${siteConfig.url}#organization` },
+        areaServed: ['US', 'Western Europe'],
         url,
       },
       {
@@ -87,6 +109,7 @@ export function serviceJsonLd(service: Service) {
 
 export function pageJsonLd(title: string, description: string, path: string, type = 'WebPage') {
   const url = getSiteUrl(path);
+  const isHome = url === siteConfig.url;
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -100,14 +123,33 @@ export function pageJsonLd(title: string, description: string, path: string, typ
         isPartOf: { '@id': `${siteConfig.url}#website` },
         inLanguage: 'en-US',
       },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.url },
-          { '@type': 'ListItem', position: 2, name: title, item: url },
-        ],
-      },
+      // The homepage needs no breadcrumb (a Home → Home trail is meaningless).
+      ...(isHome
+        ? []
+        : [
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.url },
+                { '@type': 'ListItem', position: 2, name: title, item: url },
+              ],
+            },
+          ]),
     ],
+  };
+}
+
+/** Person entity for the founder, shared by the layout graph and article bylines. */
+export function founderJsonLd() {
+  return {
+    '@type': 'Person',
+    '@id': `${siteConfig.url}#founder`,
+    name: founder.name,
+    jobTitle: founder.jobTitle,
+    image: getSiteUrl(founder.photo),
+    url: getSiteUrl('/about'),
+    sameAs: [founder.linkedIn],
+    worksFor: { '@id': `${siteConfig.url}#organization` },
   };
 }
 
@@ -115,8 +157,14 @@ export function caseStudyJsonLd(
   title: string,
   description: string,
   slug: string,
-  publicSiteUrl?: string,
+  options: {
+    publicSiteUrl?: string;
+    datePublished?: string;
+    dateModified?: string;
+    image?: string;
+  } = {},
 ) {
+  const { publicSiteUrl, datePublished, dateModified, image } = options;
   const url = getSiteUrl(`/case-studies/${slug}`);
   const graph: Record<string, unknown>[] = [
     {
@@ -127,8 +175,13 @@ export function caseStudyJsonLd(
       url,
       isPartOf: { '@id': `${siteConfig.url}#website` },
       inLanguage: 'en-US',
-      author: { '@id': `${siteConfig.url}#organization` },
+      author: { '@id': `${siteConfig.url}#founder` },
       publisher: { '@id': `${siteConfig.url}#organization` },
+      ...(datePublished ? { datePublished } : {}),
+      ...(dateModified ? { dateModified } : {}),
+      ...(image ? { image: getSiteUrl(image) } : {}),
+      // The project's own public website, referenced without declaring a second WebSite node.
+      ...(publicSiteUrl ? { mentions: { '@type': 'WebSite', url: publicSiteUrl } } : {}),
     },
     {
       '@type': 'BreadcrumbList',
@@ -144,15 +197,6 @@ export function caseStudyJsonLd(
       ],
     },
   ];
-
-  if (publicSiteUrl) {
-    graph.push({
-      '@type': 'WebSite',
-      '@id': `${publicSiteUrl}#website`,
-      name: title.split('—')[0]?.trim() ?? title,
-      url: publicSiteUrl,
-    });
-  }
 
   return { '@context': 'https://schema.org', '@graph': graph };
 }

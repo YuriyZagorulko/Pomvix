@@ -7,8 +7,12 @@ import { serviceJsonLd } from '@/lib/seo';
 import { caseStudies } from '@/lib/case-studies';
 import { services, type Service } from '@/lib/services';
 
+/** Services whose clients are often agencies; these pages link to /for-agencies. */
+const agencyRelevantServices = new Set(['web-development', 'saas-development', 'ai-development']);
+
 export function ServicePage({ service }: { service: Service }) {
   const Icon = service.icon;
+  const topic = service.topic;
   const relatedCaseStudies = caseStudies.filter((study) =>
     study.relatedServiceSlugs.includes(service.slug),
   );
@@ -18,22 +22,16 @@ export function ServicePage({ service }: { service: Service }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd(service)) }}
       />
-      <PageHero eyebrow="Pomvix services" title={service.title} description={service.description} />
-      <section className="shell pb-24">
-        <div className="flex flex-wrap gap-4">
-          <Link href="/contact" className="button button-primary">
-            Get a technical assessment <ArrowRight size={16} />
-          </Link>
-          <Link href="/services" className="button button-ghost">
-            View all services
-          </Link>
-        </div>
-      </section>
-      <Section
-        eyebrow="Service overview"
-        title="A practical path from a business problem to useful software."
-      >
-        <div className="mt-12 grid gap-10 md:grid-cols-[1.2fr_.8fr]">
+      <PageHero eyebrow="Pomvix services" title={service.title} description={service.description}>
+        <Link href="/contact" className="button button-primary">
+          Discuss your project <ArrowRight size={16} />
+        </Link>
+        <Link href="/services" className="button button-ghost">
+          View all services
+        </Link>
+      </PageHero>
+      <Section eyebrow="Service overview" title={`What our ${topic} service covers.`}>
+        <div className="grid gap-10 md:grid-cols-[1.2fr_.8fr]">
           <div>
             <p className="max-w-2xl leading-8 text-slate-400">{service.overview}</p>
             <h3 className="mt-10 text-2xl">What this service helps solve</h3>
@@ -59,8 +57,8 @@ export function ServicePage({ service }: { service: Service }) {
           </div>
         </div>
       </Section>
-      <Section eyebrow="Business challenges" title="Solve the constraint behind the request.">
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
+      <Section eyebrow="Business challenges" title={`Problems ${topic} work usually solves.`}>
+        <div className="grid gap-5 md:grid-cols-3">
           {(service.challenges ?? service.problems).map((item) => (
             <div className="card p-7" key={item}>
               <p className="leading-7 text-slate-400">{item}</p>
@@ -70,10 +68,10 @@ export function ServicePage({ service }: { service: Service }) {
       </Section>
       <Section
         eyebrow="Business value"
-        title="What a stronger software foundation makes possible."
+        title={`What you get from ${topic} done well.`}
         className="border-y border-white/[.06] bg-white/[.015]"
       >
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           {(service.benefits ?? service.outcomes).map((item) => (
             <div className="flex gap-3 card p-6" key={item}>
               <Check className="mt-1 shrink-0 text-mint" size={17} />
@@ -82,8 +80,8 @@ export function ServicePage({ service }: { service: Service }) {
           ))}
         </div>
       </Section>
-      <Section eyebrow="What we build" title="Typical project types and requested features.">
-        <div className="mt-10 grid gap-10 md:grid-cols-2">
+      <Section eyebrow="What we build" title={`Typical ${topic} projects and features.`}>
+        <div className="grid gap-10 md:grid-cols-2">
           <div>
             <h3 className="text-2xl">Project types</h3>
             <ul className="mt-5 space-y-3 text-slate-400">
@@ -102,46 +100,20 @@ export function ServicePage({ service }: { service: Service }) {
           </div>
         </div>
       </Section>
-      <Section
-        eyebrow="Industries"
-        title="Experience that adapts to your operating context."
-        className="border-y border-white/[.06] bg-white/[.015]"
-      >
-        <div className="mt-10 flex flex-wrap gap-3">
-          {(service.industries ?? []).map((item) => (
-            <span
-              className="rounded-full border border-white/10 bg-white/[.04] px-4 py-2 text-sm text-slate-300"
-              key={item}
-            >
-              {item}
-            </span>
-          ))}
-        </div>
-        <p className="mt-8 max-w-3xl leading-8 text-slate-400">
-          The domain changes from one business to the next, but the delivery discipline stays
-          consistent: understand the workflow, make assumptions visible, protect sensitive data, and
-          build a product that can be improved after launch.
-        </p>
-      </Section>
-      <Section eyebrow="Engagement models" title="A delivery shape that matches your stage.">
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
-          {(service.engagementModels ?? []).map((model) => (
-            <div className="card p-7" key={model.name}>
-              <h3 className="text-xl">{model.name}</h3>
-              <p className="mt-3 leading-7 text-slate-400">{model.description}</p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-8 max-w-3xl leading-8 text-slate-400">
-          <strong className="font-medium text-white">Typical timeline:</strong> {service.timeline}
+      <Section eyebrow="How projects start" title="Scope first, then a plan you can rely on.">
+        <p className="max-w-3xl leading-8 text-slate-400">
+          Every project starts with a conversation about the goal, the users, and your existing
+          systems. Scope, deliverables, pricing, and the review schedule are then agreed for your
+          project before work begins. We do not quote standard durations, because the right plan
+          depends on the workflow, integrations, and risks involved.
         </p>
       </Section>
       <Section
         eyebrow="A deeper view"
-        title="Software decisions made with the whole product in mind."
+        title={`How we approach ${topic}.`}
         className="border-y border-white/[.06] bg-white/[.015]"
       >
-        <div className="mt-10 max-w-3xl space-y-6 text-slate-400">
+        <div className="max-w-3xl space-y-6 text-slate-400">
           {(service.longDescription ?? []).map((paragraph) => (
             <p className="leading-8" key={paragraph}>
               {paragraph}
@@ -151,10 +123,10 @@ export function ServicePage({ service }: { service: Service }) {
       </Section>
       <Section
         eyebrow="How we work"
-        title="A process designed to reduce uncertainty."
+        title={`The ${topic} process, step by step.`}
         className="border-y border-white/[.06] bg-white/[.015]"
       >
-        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {service.process.map((item, index) => (
             <div className="card p-7" key={item}>
               <span className="text-4xl font-light text-lavender">
@@ -165,8 +137,8 @@ export function ServicePage({ service }: { service: Service }) {
           ))}
         </div>
       </Section>
-      <Section eyebrow="Technology choices" title="A focused stack for the job at hand.">
-        <div className="mt-12 flex flex-wrap gap-3">
+      <Section eyebrow="Technology choices" title={`Technologies we use for ${topic}.`}>
+        <div className="flex flex-wrap gap-3">
           {service.technologies.map((technology) => (
             <span
               className="rounded-full border border-white/10 bg-white/[.04] px-4 py-2 text-sm text-slate-300"
@@ -176,12 +148,12 @@ export function ServicePage({ service }: { service: Service }) {
             </span>
           ))}
         </div>
+        <Link href="/technologies" className="button button-ghost mt-8">
+          What each technology is used for <ArrowRight size={15} aria-hidden="true" />
+        </Link>
       </Section>
-      <Section
-        eyebrow="Why Pomvix"
-        title="Experienced engineering for reliable, maintainable products."
-      >
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
+      <Section eyebrow="Why Pomvix" title={`Why work with Pomvix on ${topic}.`}>
+        <div className="grid gap-5 md:grid-cols-3">
           {service.why.map((item) => (
             <div className="card p-7" key={item}>
               <p className="leading-7 text-slate-400">{item}</p>
@@ -191,10 +163,10 @@ export function ServicePage({ service }: { service: Service }) {
       </Section>
       <Section
         eyebrow="Questions"
-        title="Frequently asked questions"
+        title={`${service.title}: frequently asked questions`}
         className="border-y border-white/[.06] bg-white/[.015]"
       >
-        <div className="mt-10 max-w-3xl space-y-3">
+        <div className="max-w-3xl space-y-3">
           {service.faqs.map((faq) => (
             <Accordion title={faq.question} key={faq.question}>
               <p className="leading-7 text-slate-400">{faq.answer}</p>
@@ -205,10 +177,10 @@ export function ServicePage({ service }: { service: Service }) {
       {relatedCaseStudies.length > 0 && (
         <Section
           eyebrow="Related case study"
-          title="See how similar systems are engineered in practice."
+          title="A related system from our own work."
           className="border-y border-white/[.06] bg-white/[.015]"
         >
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
+          <div className="grid gap-5 md:grid-cols-2">
             {relatedCaseStudies.map((study) => (
               <Link
                 href={`/case-studies/${study.slug}`}
@@ -226,19 +198,31 @@ export function ServicePage({ service }: { service: Service }) {
           </div>
         </Section>
       )}
-      <Section title="Choose the right next step.">
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {agencyRelevantServices.has(service.slug) && (
+        <Section eyebrow="For agencies" title="Need this for an agency client?">
+          <p className="max-w-3xl leading-8 text-slate-400">
+            Pomvix also works as a white-label development partner for digital, SEO, and design
+            agencies: the agency keeps the client relationship, and we handle the agreed technical
+            work.
+          </p>
+          <Link href="/for-agencies" className="button button-ghost mt-8">
+            Development partner for agencies <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </Section>
+      )}
+      <Section title="Related services.">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {services
             .filter((item) => item.slug !== service.slug)
             .map((item) => (
               <Link
-                className="card group p-6 transition hover:-translate-y-1 hover:border-indigo-300/40"
+                className="card group flex flex-col p-6 transition hover:-translate-y-1 hover:border-indigo-300/40"
                 href={`/services/${item.slug}`}
                 key={item.slug}
               >
                 <span className="text-sm text-mint">{item.shortTitle}</span>
-                <h3 className="mt-3 text-xl">{item.title}</h3>
-                <span className="mt-6 inline-flex items-center gap-2 text-sm text-slate-400 group-hover:text-white">
+                <h3 className="mt-3 text-lg">{item.title}</h3>
+                <span className="mt-auto inline-flex pt-6 items-center gap-2 text-sm text-slate-400 group-hover:text-white">
                   Explore service <ArrowRight size={15} />
                 </span>
               </Link>

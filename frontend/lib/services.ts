@@ -3,6 +3,8 @@ import { BrainCircuit, Cloud, Code2, Layers3, Workflow, type LucideIcon } from '
 export type Service = {
   slug: string;
   shortTitle: string;
+  /** Lower-case phrase used inside headings, e.g. "SaaS development". */
+  topic: string;
   title: string;
   description: string;
   overview: string;
@@ -15,10 +17,7 @@ export type Service = {
   faqs: { question: string; answer: string }[];
   challenges?: string[];
   benefits?: string[];
-  industries?: string[];
   projectTypes?: string[];
-  engagementModels?: { name: string; description: string }[];
-  timeline?: string;
   features?: string[];
   longDescription?: string[];
   icon: LucideIcon;
@@ -28,6 +27,7 @@ export const services: Service[] = [
   {
     slug: 'ai-development',
     shortTitle: 'AI development',
+    topic: 'AI development',
     title: 'AI Development Company',
     description:
       'Build useful AI features and products with reliable data flows, clear evaluation, and an architecture your team can operate.',
@@ -56,12 +56,12 @@ export const services: Service[] = [
     technologies: [
       'Python',
       'FastAPI',
-      'OpenAI',
-      'LLMs',
-      'AI agents',
-      'Vector search',
+      'OpenAI API',
+      'OpenRouter',
+      'Ollama',
       'PostgreSQL',
       'React',
+      'Next.js',
     ],
     why: [
       'We focus on useful workflows rather than novelty.',
@@ -100,6 +100,7 @@ export const services: Service[] = [
   {
     slug: 'saas-development',
     shortTitle: 'SaaS products',
+    topic: 'SaaS development',
     title: 'SaaS Development Services',
     description:
       'Launch and evolve a SaaS product with thoughtful product decisions, multi-tenant foundations, and an application built for steady growth.',
@@ -126,13 +127,16 @@ export const services: Service[] = [
       'Support measured iteration after launch',
     ],
     technologies: [
+      'Multi-tenant SaaS architecture',
       'React',
       'Next.js',
       'TypeScript',
-      'Node.js',
       'Python',
+      'FastAPI',
+      'Django',
       'PostgreSQL',
-      'REST APIs',
+      'Redis',
+      'Celery',
       'Docker',
     ],
     why: [
@@ -172,6 +176,7 @@ export const services: Service[] = [
   {
     slug: 'mvp-development',
     shortTitle: 'MVP development',
+    topic: 'MVP development',
     title: 'MVP Development for Startups',
     description:
       'Test a product direction with a focused MVP that creates real learning without sacrificing the engineering decisions that matter later.',
@@ -201,11 +206,11 @@ export const services: Service[] = [
       'Next.js',
       'React',
       'TypeScript',
-      'Node.js',
+      'Python',
       'FastAPI',
+      'Django',
       'PostgreSQL',
       'Docker',
-      'AWS',
     ],
     why: [
       'We protect the learning goal from unnecessary scope.',
@@ -244,6 +249,7 @@ export const services: Service[] = [
   {
     slug: 'web-development',
     shortTitle: 'Web applications',
+    topic: 'web application development',
     title: 'Custom Web Development',
     description:
       'Create fast, accessible web applications that fit your users, business rules, and long-term product direction.',
@@ -273,11 +279,11 @@ export const services: Service[] = [
       'React',
       'Next.js',
       'TypeScript',
-      'Node.js',
       'Python',
       'FastAPI',
+      'Django',
       'PostgreSQL',
-      'REST APIs',
+      'Docker',
     ],
     why: [
       'We treat accessibility and performance as product requirements.',
@@ -316,6 +322,7 @@ export const services: Service[] = [
   {
     slug: 'backend-development',
     shortTitle: 'Backend development',
+    topic: 'backend development',
     title: 'Backend Development Services',
     description:
       'Design reliable APIs, data systems, and service foundations that keep your product secure, observable, and ready to evolve.',
@@ -344,12 +351,13 @@ export const services: Service[] = [
     technologies: [
       'Python',
       'FastAPI',
-      'Node.js',
+      'Django',
       'PostgreSQL',
-      'REST APIs',
+      'Redis',
+      'Celery',
       'Docker',
+      'CI/CD',
       'AWS',
-      'TypeScript',
     ],
     why: [
       'We model business behavior before choosing abstractions.',
@@ -370,7 +378,7 @@ export const services: Service[] = [
       {
         question: 'Which backend languages do you use?',
         answer:
-          'We commonly use Python with FastAPI and Node.js with TypeScript, choosing based on the product’s needs and existing ecosystem.',
+          'We build backends in Python with FastAPI or Django, choosing based on the product’s needs and existing ecosystem.',
       },
       {
         question: 'How do you approach backend security?',
@@ -395,15 +403,7 @@ const commercialContent: Record<
   string,
   Pick<
     Service,
-    | 'challenges'
-    | 'benefits'
-    | 'industries'
-    | 'projectTypes'
-    | 'engagementModels'
-    | 'timeline'
-    | 'features'
-    | 'longDescription'
-    | 'faqs'
+    'challenges' | 'benefits' | 'projectTypes' | 'features' | 'longDescription' | 'faqs'
   >
 > = {
   'ai-development': {
@@ -418,15 +418,6 @@ const commercialContent: Record<
       'A maintainable application layer around models, prompts, retrieval, permissions, and evaluation',
       'A practical plan for improving quality as your data and usage grow',
     ],
-    industries: [
-      'SaaS and software',
-      'Healthcare operations',
-      'Financial services',
-      'Logistics and supply chain',
-      'E-commerce',
-      'Professional services',
-      'Internal business operations',
-    ],
     projectTypes: [
       'LLM applications and copilots',
       'AI agents for bounded business tasks',
@@ -435,32 +426,10 @@ const commercialContent: Record<
       'AI workflow automation and classification',
       'Internal knowledge assistants',
     ],
-    engagementModels: [
-      {
-        name: 'Fixed Scope',
-        description:
-          'A defined discovery, prototype, or production feature with agreed deliverables.',
-      },
-      {
-        name: 'Dedicated Team',
-        description:
-          'A focused product and engineering group for an AI capability that will evolve.',
-      },
-      {
-        name: 'Staff Augmentation',
-        description: 'Specialist AI engineering that works inside your existing product team.',
-      },
-      {
-        name: 'MVP Development',
-        description: 'A narrow, testable AI product for validating a user and business hypothesis.',
-      },
-    ],
-    timeline:
-      'A focused AI discovery may take one to two weeks. A production feature commonly takes four to twelve weeks depending on integrations, evaluation depth, and security requirements.',
     features: [
       'Prompt and model orchestration',
       'Structured outputs and tool calling',
-      'Document ingestion and vector search',
+      'Document ingestion and retrieval',
       'Role-aware retrieval',
       'Human review queues',
       'Usage, latency, and cost visibility',
@@ -535,15 +504,6 @@ const commercialContent: Record<
       'A product foundation that supports onboarding, billing-ready growth, and iteration',
       'Clear technical decisions and documentation for your team',
     ],
-    industries: [
-      'B2B SaaS',
-      'Healthcare technology',
-      'FinTech',
-      'Logistics',
-      'E-commerce operations',
-      'Professional services',
-      'Internal enterprise platforms',
-    ],
     projectTypes: [
       'New SaaS product development',
       'Multi-tenant customer portals',
@@ -552,29 +512,6 @@ const commercialContent: Record<
       'SaaS modernization and rescue',
       'Internal platforms with organization-level access',
     ],
-    engagementModels: [
-      {
-        name: 'Fixed Scope',
-        description:
-          'A defined release, feature set, or architecture milestone with a clear boundary.',
-      },
-      {
-        name: 'Dedicated Team',
-        description:
-          'An integrated team for a product that needs continuous discovery and delivery.',
-      },
-      {
-        name: 'Staff Augmentation',
-        description: 'Additional product or engineering capacity for your existing SaaS team.',
-      },
-      {
-        name: 'MVP Development',
-        description:
-          'A focused first release designed to validate a customer and pricing hypothesis.',
-      },
-    ],
-    timeline:
-      'A focused SaaS MVP often takes eight to sixteen weeks. Existing-product improvements can be shorter or longer depending on codebase condition, integrations, and release risk.',
     features: [
       'Organizations and workspaces',
       'Role-based permissions',
@@ -625,9 +562,9 @@ const commercialContent: Record<
           'It is the structure of the product, services, data, tenancy, integrations, and operations that lets a shared application serve customers reliably.',
       },
       {
-        question: 'Can you support our internal product team?',
+        question: 'Can you work alongside our internal product team?',
         answer:
-          'Yes. We can deliver a defined capability or join an existing team with clear ownership and communication.',
+          'Yes, on a clearly defined scope. We agree ownership, communication, and responsibilities with your team before the work starts.',
       },
       {
         question: 'How do you prepare a SaaS product for growth?',
@@ -637,7 +574,7 @@ const commercialContent: Record<
       {
         question: 'What happens after our SaaS launch?',
         answer:
-          'We can continue with roadmap delivery, technical support, performance work, and architecture decisions based on real usage.',
+          'Further development after launch, such as roadmap features, performance work, or architecture changes based on real usage, can be discussed and agreed as a separate scope.',
       },
     ],
   },
@@ -653,15 +590,6 @@ const commercialContent: Record<
       'Production-appropriate reliability for the intended validation audience',
       'A documented technical and product path after the MVP',
     ],
-    industries: [
-      'Startups',
-      'SaaS',
-      'Healthcare innovation',
-      'FinTech concepts',
-      'Logistics',
-      'E-commerce',
-      'Internal innovation teams',
-    ],
     projectTypes: [
       'Startup MVPs',
       'Clickable-to-working prototype transitions',
@@ -670,29 +598,6 @@ const commercialContent: Record<
       'AI-enabled product concepts',
       'Internal proof-of-value applications',
     ],
-    engagementModels: [
-      {
-        name: 'Fixed Scope',
-        description:
-          'A tightly bounded MVP with a defined hypothesis, workflow, and delivery milestone.',
-      },
-      {
-        name: 'Dedicated Team',
-        description:
-          'A collaborative team for evolving a product through several validation cycles.',
-      },
-      {
-        name: 'Staff Augmentation',
-        description:
-          'Experienced delivery support alongside your founder or internal product team.',
-      },
-      {
-        name: 'MVP Development',
-        description: 'A focused engagement centered on learning from a usable first product.',
-      },
-    ],
-    timeline:
-      'Many focused MVPs take six to twelve weeks. The right timeline depends on the core workflow, integrations, compliance context, and how much real-world validation is required.',
     features: [
       'Account and onboarding flows',
       'Core workflow and state management',
@@ -738,9 +643,9 @@ const commercialContent: Record<
           'Only if mobile behavior is essential to the hypothesis. A responsive web MVP can often validate the workflow sooner.',
       },
       {
-        question: 'How quickly can you build a startup MVP?',
+        question: 'How long does it take to build a startup MVP?',
         answer:
-          'A focused MVP can often be delivered in six to twelve weeks, but we set a timeline after understanding the workflow and validation audience.',
+          'It depends on the core workflow, integrations, and who needs to use it. We do not quote a standard duration; a delivery plan is agreed after the scope is defined.',
       },
       {
         question: 'Will the MVP be secure?',
@@ -771,43 +676,14 @@ const commercialContent: Record<
       'Clean integration boundaries for data, authentication, and operational systems',
       'A delivery plan that improves the product without unnecessary rewrite risk',
     ],
-    industries: [
-      'SaaS',
-      'Healthcare',
-      'FinTech',
-      'Logistics',
-      'E-commerce',
-      'Professional services',
-      'Internal business tools',
-    ],
     projectTypes: [
       'Customer portals',
-      'Enterprise web applications',
+      'Internal business applications',
       'Operations dashboards',
       'Partner and vendor portals',
       'Workflow automation tools',
       'Web product modernization',
     ],
-    engagementModels: [
-      {
-        name: 'Fixed Scope',
-        description: 'A defined application, workflow, or modernization milestone.',
-      },
-      {
-        name: 'Dedicated Team',
-        description: 'A product team for a web application with an evolving roadmap.',
-      },
-      {
-        name: 'Staff Augmentation',
-        description: 'Frontend, backend, or full-stack support inside your existing team.',
-      },
-      {
-        name: 'MVP Development',
-        description: 'A focused web product to validate a new workflow or market.',
-      },
-    ],
-    timeline:
-      'A focused web application release commonly takes six to fourteen weeks. Larger enterprise applications are delivered in milestones based on workflow and integration complexity.',
     features: [
       'Responsive layouts',
       'Role-based experiences',
@@ -833,9 +709,9 @@ const commercialContent: Record<
           'Yes. We use Next.js where its routing, rendering, performance, and application patterns fit the product requirements.',
       },
       {
-        question: 'Can you build enterprise web applications?',
+        question: 'Can you build internal business applications?',
         answer:
-          'Yes. We can build internal platforms, portals, dashboards, and customer applications with role-aware workflows and integration boundaries.',
+          'Yes. We build internal platforms, portals, dashboards, and customer applications with role-aware workflows and integration boundaries.',
       },
       {
         question: 'When should a business replace an existing web app?',
@@ -865,12 +741,12 @@ const commercialContent: Record<
       {
         question: 'Can you work with our designer?',
         answer:
-          'Yes. We can implement an existing system or collaborate to turn product requirements into a coherent, accessible interface.',
+          'Yes. We can implement an approved design or design system, or collaborate to turn product requirements into a coherent, accessible interface. Agencies can also work with Pomvix as a white-label development partner.',
       },
       {
-        question: 'Do you support web applications after launch?',
+        question: 'Can work continue after launch?',
         answer:
-          'Yes. Support can include defect resolution, iterations, performance work, and technical planning for the next release.',
+          'Work after launch, such as fixes, iterations, performance work, or planning the next release, can be discussed and agreed for each project.',
       },
     ],
   },
@@ -886,54 +762,25 @@ const commercialContent: Record<
       'Explicit validation, authentication, authorization, and failure handling',
       'A backend your team can observe, document, and evolve',
     ],
-    industries: [
-      'SaaS',
-      'Healthcare',
-      'FinTech',
-      'Logistics',
-      'E-commerce',
-      'Professional services',
-      'Internal systems',
-    ],
     projectTypes: [
       'API development',
-      'FastAPI development',
+      'FastAPI and Django development',
       'Backend modernization',
       'Microservices and service boundaries',
       'Data and integration services',
       'Authentication and background processing',
     ],
-    engagementModels: [
-      {
-        name: 'Fixed Scope',
-        description: 'A defined API, integration, data, or architecture milestone.',
-      },
-      {
-        name: 'Dedicated Team',
-        description: 'Backend ownership for a product that needs sustained delivery.',
-      },
-      {
-        name: 'Staff Augmentation',
-        description: 'Experienced backend engineering within your existing team.',
-      },
-      {
-        name: 'MVP Development',
-        description: 'A reliable backend foundation for a new product validation effort.',
-      },
-    ],
-    timeline:
-      'A focused API or integration project may take four to eight weeks. Broader backend architecture or modernization is planned as a sequence of measurable milestones.',
     features: [
       'REST API design',
-      'FastAPI services',
+      'FastAPI and Django services',
       'PostgreSQL data modeling',
       'Authentication and authorization',
-      'Background jobs',
+      'Background jobs with Celery and Redis',
       'Integration and error handling',
     ],
     longDescription: [
       'Backend development services are about making product behavior dependable. Pomvix maps domain rules and data ownership before choosing abstractions, then creates APIs and services that are understandable to the frontend, operators, and future maintainers.',
-      'We use Python and FastAPI or Node.js with TypeScript where they fit the product and team. We can work in a modular monolith or define microservices when independent boundaries and operational maturity justify the cost. “Microservices” is not a default solution.',
+      'We build backends in Python with FastAPI or Django. FastAPI suits API-first services and integrations; Django suits products that benefit from its built-in admin, ORM, and conventions. We can work in a modular monolith or define separate services when independent boundaries and operational maturity justify the cost. Microservices are not a default solution.',
       'Good backend engineering also makes failure visible. Validation, access checks, structured errors, background work, documentation, and tests help your team diagnose issues and ship changes with confidence.',
     ],
     faqs: [
@@ -978,9 +825,9 @@ const commercialContent: Record<
           'We use appropriate authentication, authorization, input validation, careful data handling, and testing aligned with the application risk profile.',
       },
       {
-        question: 'Can you support a Node.js backend?',
+        question: 'Do you use FastAPI or Django?',
         answer:
-          'Yes. We can use Node.js and TypeScript when they fit your existing ecosystem or product requirements.',
+          'Both. FastAPI is a strong fit for API-first services and integrations; Django is a strong fit for admin-heavy products that benefit from its built-in admin and conventions. We choose based on the product and any existing codebase.',
       },
       {
         question: 'Do you document backend systems?',

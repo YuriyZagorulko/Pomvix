@@ -4,7 +4,7 @@ export function GadgetoArchitectureDiagram() {
     <figure className="card overflow-hidden p-6 md:p-10">
       <figcaption className="sr-only">
         Supplier feeds are imported and normalized into an internal PostgreSQL catalog, then pricing
-        and inventory rules apply before exports to Rozetka, Prom.ua, and Google Merchant.
+        and inventory rules apply before exports to marketplaces and product-listing feeds.
       </figcaption>
       <svg
         viewBox="0 0 960 320"
@@ -14,7 +14,7 @@ export function GadgetoArchitectureDiagram() {
       >
         <title id="gadgeto-arch-title">Gadgeto catalog and channel data flow</title>
         <desc id="gadgeto-arch-desc">
-          IT-Link and DC-Link supplier data flows through import and normalization into an internal
+          Data from two wholesale suppliers flows through import and normalization into an internal
           catalog, then through pricing and inventory to marketplace and feed exports.
         </desc>
         <defs>
@@ -27,11 +27,11 @@ export function GadgetoArchitectureDiagram() {
           </marker>
         </defs>
         {[
-          { x: 16, label: 'Supplier feeds', sub: 'IT-Link · DC-Link' },
+          { x: 16, label: 'Supplier feeds', sub: 'XML/YML feed · JSON API' },
           { x: 196, label: 'Import & normalize', sub: 'Celery workers' },
           { x: 396, label: 'Internal catalog', sub: 'PostgreSQL' },
           { x: 596, label: 'Pricing & stock', sub: 'Rules & sync' },
-          { x: 776, label: 'Channel exports', sub: 'Rozetka · Prom · Google' },
+          { x: 776, label: 'Channel exports', sub: 'Seller API · YML · RSS' },
         ].map((box, i) => (
           <g key={box.label}>
             <rect

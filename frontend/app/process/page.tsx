@@ -34,7 +34,7 @@ const steps = [
   [
     '05',
     'Development',
-    'We build in reviewable increments with visible decisions, working software, and feedback loops that protect momentum.',
+    'We build in reviewable increments. You review working software on a schedule agreed for your project, with decisions and trade-offs kept visible.',
   ],
   [
     '06',
@@ -48,8 +48,8 @@ const steps = [
   ],
   [
     '08',
-    'Support',
-    'We can continue with fixes, improvements, performance work, and planning for the next validated product step.',
+    'After launch',
+    'Further work, such as fixes, improvements, performance work, or the next release, can be discussed and agreed as its own scope.',
   ],
 ];
 export default function Process() {
@@ -66,10 +66,10 @@ export default function Process() {
       <PageHero
         eyebrow="How we work"
         title="A software process built for clear decisions."
-        description="Pomvix combines product thinking and engineering craft in a practical process for US businesses, founders, and product teams."
+        description="Pomvix combines product thinking and engineering craft in a practical process for businesses, founders, and product teams in the United States and Western Europe."
       />
-      <Section title="From first conversation to a product your team can operate.">
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
+      <Section title="From first conversation to a product you can operate.">
+        <div className="grid gap-5 md:grid-cols-2">
           {steps.map(([number, title, text]) => (
             <div className="card p-8" key={number}>
               <span className="text-4xl font-light text-lavender">{number}</span>

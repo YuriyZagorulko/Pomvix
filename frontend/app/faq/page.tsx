@@ -6,7 +6,7 @@ import { faqGroups } from '@/lib/faq';
 import { faqJsonLd, pageJsonLd, pageMetadata } from '@/lib/seo';
 export const metadata: Metadata = pageMetadata(
   'Software Development FAQ',
-  'Answers to common questions about hiring Pomvix, development, pricing, timelines, communication, support, technology, AI, and SaaS.',
+  'Answers about working with Pomvix: starting a project, delivery, pricing and planning, communication, technology, AI, and SaaS development.',
   '/faq',
 );
 export default function FAQ() {
@@ -27,11 +27,11 @@ export default function FAQ() {
       <PageHero
         eyebrow="Questions, answered"
         title="A practical FAQ for software projects."
-        description="Useful answers about working with Pomvix—from the first conversation to technology choices, launch, and ongoing support."
+        description="Useful answers about working with Pomvix, from the first conversation to technology choices and launch."
       />
       {faqGroups.map((group) => (
-        <Section eyebrow="Pomvix FAQ" title={group.title} key={group.title}>
-          <div className="mt-10 max-w-4xl space-y-3">
+        <Section title={group.title} key={group.title}>
+          <div className="max-w-4xl space-y-3">
             {group.items.map((faq) => (
               <Accordion title={faq.question} key={faq.question}>
                 <p className="leading-7 text-slate-400">{faq.answer}</p>

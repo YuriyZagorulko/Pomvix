@@ -7,18 +7,36 @@ import { GadgetoArchitectureDiagram } from '@/components/gadgeto-architecture-di
 import { caseStudyBySlug } from '@/lib/case-studies';
 import { gadgetoCaseStudyImageSpecs } from '@/lib/gadgeto-case-study-images';
 import { caseStudyJsonLd, pageMetadata } from '@/lib/seo';
+import { founder } from '@/lib/site';
 
 const study = caseStudyBySlug.gadgeto;
-const pageTitle = `${study.title} — ${study.subtitle}`;
+const pageTitle = `${study.title}: ${study.subtitle}`;
+const seoTitle = 'Gadgeto Case Study: E-commerce Platform Engineering';
+
+/** First published with commit 6a609f6; updated when this page was revised. */
+const datePublished = '2026-10-09';
+const dateModified = '2026-12-11';
 
 const metaDescription =
-  'Gadgeto is an e-commerce platform for electronics and computer equipment. Pomvix engineered catalog processing, supplier data normalization, and sales-channel integrations with FastAPI, PostgreSQL, Celery, and Rozetka, Prom.ua, and Google Merchant exports.';
+  'How Pomvix built Gadgeto, its own electronics e-commerce platform: supplier catalog imports, data normalization, and marketplace exports on FastAPI and PostgreSQL.';
 
-export const metadata: Metadata = pageMetadata(
-  pageTitle,
-  metaDescription,
-  '/case-studies/gadgeto',
-);
+const shareImage = gadgetoCaseStudyImageSpecs.homepage;
+
+export const metadata: Metadata = pageMetadata(seoTitle, metaDescription, '/case-studies/gadgeto', {
+  url: `/images/case-studies/gadgeto/${shareImage.filename}`,
+  width: shareImage.width,
+  height: shareImage.height,
+  alt: shareImage.alt,
+});
+
+function formatDate(iso: string) {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+}
 
 function StatusPill({ label, tone }: { label: string; tone: 'live' | 'built' | 'progress' }) {
   const colors = {
@@ -40,12 +58,17 @@ export default function GadgetoCaseStudyPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
-            caseStudyJsonLd(pageTitle, metaDescription, study.slug, study.publicSiteUrl),
+            caseStudyJsonLd(pageTitle, metaDescription, study.slug, {
+              publicSiteUrl: study.publicSiteUrl,
+              datePublished,
+              dateModified,
+              image: `/images/case-studies/gadgeto/${shareImage.filename}`,
+            }),
           ),
         }}
       />
 
-      <section className="pt-40 pb-16 md:pt-48 md:pb-24">
+      <section className="pt-32 pb-8 md:pt-44 md:pb-12">
         <div className="shell max-w-4xl">
           <nav className="mb-8 text-sm text-slate-500" aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-2">
@@ -64,7 +87,7 @@ export default function GadgetoCaseStudyPage() {
               <li className="text-slate-300">Gadgeto</li>
             </ol>
           </nav>
-          <p className="eyebrow mb-5">Case study · E-commerce platform engineering</p>
+          <p className="eyebrow mb-5">Case study</p>
           <div className="mb-6 flex flex-wrap items-center gap-3">
             <span className="rounded-full border border-mint/35 bg-mint/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-mint">
               {study.badge}
@@ -72,9 +95,19 @@ export default function GadgetoCaseStudyPage() {
           </div>
           <h1 className="display-title text-4xl font-semibold md:text-6xl">{pageTitle}</h1>
           <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-400">
-            Gadgeto is an e-commerce platform for electronics and computer equipment. The platform
-            involves complex product catalog processing, supplier data normalization, and
-            sales-channel integrations—with the public front-end running on the same modern stack.
+            Gadgeto is an e-commerce platform for electronics and computer equipment that Pomvix
+            designed and built as its own business project. It is not a client engagement. The
+            platform covers product catalog processing, supplier data normalization, and
+            sales-channel integrations, with the public front end running on the same stack.
+          </p>
+          <p className="mt-5 text-sm text-slate-500">
+            Written by{' '}
+            <Link href="/about" className="text-slate-300 hover:text-white">
+              {founder.name}
+            </Link>
+            , {founder.jobTitle} · Published{' '}
+            <time dateTime={datePublished}>{formatDate(datePublished)}</time> · Updated{' '}
+            <time dateTime={dateModified}>{formatDate(dateModified)}</time>
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             {study.technologies.map((tech) => (
@@ -109,25 +142,22 @@ export default function GadgetoCaseStudyPage() {
         </div>
       </section>
 
-      <Section
-        eyebrow="Project overview"
-        title="More than a front-end—a catalog operating system."
-      >
-        <div className="mt-10 grid gap-10 md:grid-cols-[1.15fr_.85fr]">
+      <Section eyebrow="Project overview" title="More than a front-end—a catalog operating system.">
+        <div className="grid gap-10 md:grid-cols-[1.15fr_.85fr]">
           <div className="space-y-5 leading-8 text-slate-400">
             <p>
-              The catalog covers technical products where specifications, compatibility, and stock
-              change frequently. A generic theme can list products; it does not reliably absorb two
-              wholesale suppliers with different category trees, attribute names, and incomplete
-              rows.
+              Gadgeto was developed independently by Pomvix as its own product, so the decisions
+              described here are our own. The catalog covers technical products where
+              specifications, compatibility, and stock change frequently. A generic theme can list
+              products; it does not reliably absorb two wholesale suppliers with different category
+              trees, attribute names, and incomplete rows.
             </p>
             <p>
               The engineering approach separates internal catalog data from supplier-specific and
               channel-specific mappings. Categories, attributes, values, pricing, and stock are
               normalized in an internal model, fed by repeatable imports, and mapped to outbound
-              feeds for marketplaces and Google Merchant. Business logic lives in a FastAPI backend;
-              long imports and exports run in Celery workers backed by Redis, not in HTTP request
-              cycles.
+              marketplace and product-listing feeds. Business logic lives in a FastAPI backend; long
+              imports and exports run in Celery workers backed by Redis, not in HTTP request cycles.
             </p>
             <p>
               The legacy production stack was WordPress and WooCommerce (documented in the
@@ -149,6 +179,12 @@ export default function GadgetoCaseStudyPage() {
             <h3 className="text-lg font-medium text-white">At a glance</h3>
             <dl className="mt-6 space-y-4 text-sm">
               <div>
+                <dt className="text-slate-500">Project type</dt>
+                <dd className="mt-1 text-slate-300">
+                  Pomvix’s own product, not a client engagement
+                </dd>
+              </div>
+              <div>
                 <dt className="text-slate-500">Engineering focus</dt>
                 <dd className="mt-1 text-slate-300">
                   Catalog processing, supplier normalization, channel integrations
@@ -162,11 +198,15 @@ export default function GadgetoCaseStudyPage() {
               </div>
               <div>
                 <dt className="text-slate-500">Suppliers integrated</dt>
-                <dd className="mt-1 text-slate-300">IT-Link (YML/XML), DC-Link (JSON API)</dd>
+                <dd className="mt-1 text-slate-300">
+                  Two wholesale suppliers (an XML/YML feed and a JSON API)
+                </dd>
               </div>
               <div>
                 <dt className="text-slate-500">Sales channels</dt>
-                <dd className="mt-1 text-slate-300">Rozetka, Prom.ua, Google Merchant</dd>
+                <dd className="mt-1 text-slate-300">
+                  Two marketplaces (seller API and YML feed) and an RSS product-listing feed
+                </dd>
               </div>
             </dl>
           </aside>
@@ -182,12 +222,12 @@ export default function GadgetoCaseStudyPage() {
         title="Supplier reality does not match a clean product taxonomy."
         className="border-y border-white/[.06] bg-white/[.015]"
       >
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-2">
           {[
             'Wholesale feeds use different category paths, attribute names, and value formats for the same concept.',
             'Rows arrive incomplete or inconsistent; guessing semantics would corrupt filters and channel listings.',
             'Price and stock must stay aligned with supplier updates without blocking the front-end.',
-            'Each marketplace expects its own export shape—API listings, YML, or Merchant Center RSS.',
+            'Each sales channel expects its own export shape: API listings, YML feeds, or RSS product feeds.',
           ].map((item) => (
             <div className="card p-7" key={item}>
               <p className="leading-7 text-slate-400">{item}</p>
@@ -205,7 +245,7 @@ export default function GadgetoCaseStudyPage() {
         eyebrow="Engineering approach"
         title="Separate concerns so data quality stays visible."
       >
-        <div className="mt-10 max-w-3xl space-y-6 leading-8 text-slate-400">
+        <div className="max-w-3xl space-y-6 leading-8 text-slate-400">
           <p>
             <strong className="font-medium text-white">Internal catalog vs. supplier views.</strong>{' '}
             Products, categories, and attributes are normalized in PostgreSQL. Supplier-specific
@@ -224,23 +264,20 @@ export default function GadgetoCaseStudyPage() {
               Channel exports decoupled from imports.
             </strong>{' '}
             A scheduled catalog sync can run supplier imports first, then channel exports when
-            imports succeed—Rozetka via seller API, Prom.ua via generated YML, Google Merchant via
-            RSS—so listing logic does not sprawl across the front-end.
+            imports succeed: one marketplace via its seller API, another via a generated YML feed,
+            and a product-listing service via RSS. Listing logic does not sprawl across the front
+            end.
           </p>
           <p>
-            <strong className="font-medium text-white">front-end stays thin.</strong> The Next.js
-            public app and admin UI consume APIs; pricing rules and feed generation remain on the
-            backend where they can be tested and audited.
+            <strong className="font-medium text-white">The front end stays thin.</strong> The
+            Next.js public app and admin UI consume APIs; pricing rules and feed generation remain
+            on the backend where they can be tested and audited.
           </p>
         </div>
-        <CaseStudyFigure
-          spec={gadgetoCaseStudyImageSpecs.adminImportReport}
-          className="mt-12 max-w-5xl"
-        />
       </Section>
 
       <Section eyebrow="Architecture" title="Verified components and data flow.">
-        <p className="mt-8 max-w-3xl leading-8 text-slate-400">
+        <p className="max-w-3xl leading-8 text-slate-400">
           The diagram summarizes relationships implemented in the Gadgeto codebase—supplier import
           tasks, PostgreSQL as source of truth, Celery workers, and channel export modules—not every
           optional integration or future service.
@@ -276,12 +313,12 @@ export default function GadgetoCaseStudyPage() {
         title="What the platform implements today."
         className="border-y border-white/[.06] bg-white/[.015]"
       >
-        <div className="mt-10 grid gap-8 lg:grid-cols-2">
+        <div className="grid gap-8 lg:grid-cols-2">
           <div>
             <h3 className="text-xl text-white">Catalog &amp; imports</h3>
             <ul className="mt-5 space-y-3 text-slate-400">
               {[
-                'IT-Link and DC-Link download, parse, map, and upsert products with import job history',
+                'Supplier feed and API imports: download, parse, map, and upsert products, with import job history',
                 'Category, attribute, and attribute-value mapping with explicit handling of unmapped data',
                 'Import reports: counts, warnings, errors, and execution duration',
                 'PostgreSQL full-text search planned as primary search (per architecture docs)',
@@ -297,9 +334,9 @@ export default function GadgetoCaseStudyPage() {
             <h3 className="text-xl text-white">Channels &amp; automation</h3>
             <ul className="mt-5 space-y-3 text-slate-400">
               {[
-                'Rozetka product push via seller API; separate manual order sync path',
-                'Prom.ua YML feed export and Prom order ingestion',
-                'Google Merchant Center RSS feed generation',
+                'Marketplace product push via seller API, with a separate order sync path',
+                'Marketplace YML feed export and order ingestion',
+                'RSS product-listing feed generation',
                 'Celery Beat–driven catalog sync pipeline (imports gated before exports)',
               ].map((item) => (
                 <li className="flex gap-3" key={item}>
@@ -313,7 +350,7 @@ export default function GadgetoCaseStudyPage() {
             <h3 className="text-xl text-white">Commerce foundations</h3>
             <ul className="mt-5 space-y-3 text-slate-400">
               {[
-                'Checkout-oriented models with LiqPay payment verification and Nova Poshta shipping integrations in codebase',
+                'Checkout-oriented models with payment verification and delivery-service integrations in the codebase',
                 'Automated backend test suite covering imports, mappings, shipping, and admin behaviors',
               ].map((item) => (
                 <li className="flex gap-3" key={item}>
@@ -346,7 +383,7 @@ export default function GadgetoCaseStudyPage() {
       </Section>
 
       <Section eyebrow="Results & status" title="Engineering outcomes without invented metrics.">
-        <div className="mt-10 flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3">
           <StatusPill label="Public front-end live (Next.js)" tone="live" />
           <StatusPill label="Backend, workers & admin implemented" tone="built" />
           <StatusPill label="Catalog parity & ops hardening in progress" tone="progress" />
@@ -355,18 +392,17 @@ export default function GadgetoCaseStudyPage() {
           <div className="card p-7">
             <h3 className="text-lg font-medium">1 · Live today</h3>
             <p className="mt-3 text-sm leading-7 text-slate-400">
-              The customer-facing website at gadgeto.com.ua is served by the Next.js front-end
-              (HTTP responses identify Next.js as of October 2026). It is the live public
-              front-end—not a separate demo site.
+              The customer-facing website at gadgeto.com.ua is served by the Next.js front-end (HTTP
+              responses identify Next.js as of October 2026). It is the live public front-end—not a
+              separate demo site.
             </p>
           </div>
           <div className="card p-7">
             <h3 className="text-lg font-medium">2 · Built &amp; tested</h3>
             <p className="mt-3 text-sm leading-7 text-slate-400">
               A multi-service Docker deployment, FastAPI API, Celery import and export tasks, admin
-              tooling for mappings and imports, and channel export modules for Rozetka, Prom.ua, and
-              Google Merchant—with backend automated tests across critical import and integration
-              paths.
+              tooling for mappings and imports, and export modules for marketplaces and product
+              feeds, with backend automated tests across critical import and integration paths.
             </p>
           </div>
           <div className="card p-7">
@@ -380,7 +416,7 @@ export default function GadgetoCaseStudyPage() {
         </div>
       </Section>
 
-      <section className="shell pb-32">
+      <section className="shell pb-24 pt-6 md:pb-28 md:pt-10">
         <div className="card relative overflow-hidden p-10 md:p-16">
           <div className="orb absolute -right-10 -top-20 h-72 w-72 rounded-full bg-indigo-400/10 blur-3xl" />
           <div className="relative max-w-2xl">
@@ -389,9 +425,9 @@ export default function GadgetoCaseStudyPage() {
               Custom e-commerce, catalog automation, or complex integrations.
             </h2>
             <p className="mt-6 leading-7 text-slate-400">
-              If you are replacing a monolithic store, normalizing supplier data, or wiring
-              marketplaces and feeds into one system, Pomvix can help you design the architecture
-              and ship it incrementally—with the same transparency as this case study.
+              If you are replacing a monolithic store, normalizing supplier data, or connecting
+              marketplaces and feeds into one system, Pomvix can design the architecture and build
+              it incrementally, with the same transparency as this case study.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link href="/contact" className="button button-primary">
@@ -401,7 +437,10 @@ export default function GadgetoCaseStudyPage() {
                 Backend development
               </Link>
               <Link href="/services/web-development" className="button button-ghost">
-                Web development
+                Custom web development
+              </Link>
+              <Link href="/services" className="button button-ghost">
+                All services
               </Link>
             </div>
           </div>

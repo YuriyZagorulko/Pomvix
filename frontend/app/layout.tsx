@@ -7,6 +7,7 @@ import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { openAiPixelInstallScript } from '@/lib/openai-pixel';
 import { getSiteUrl, siteConfig } from '@/lib/site';
+import { founderJsonLd } from '@/lib/seo';
 
 const openAiPixelScript = openAiPixelInstallScript(process.env.NEXT_PUBLIC_OPENAI_PIXEL_ID);
 
@@ -14,11 +15,11 @@ const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope' });
 
 export const metadata: Metadata = {
   title: {
-    default: 'Pomvix — AI & SaaS Product Development',
+    default: 'Custom Software Development for Your Business — Pomvix',
     template: '%s — Pomvix',
   },
   description:
-    'Pomvix helps startups and growing companies build, extend, and automate AI-powered products, SaaS applications, MVPs, and modern web software.',
+    'Pomvix is a software development studio that designs and builds custom web applications, SaaS platforms, and AI-powered features for businesses.',
   metadataBase: new URL(siteConfig.url),
   alternates: { canonical: getSiteUrl('/') },
   robots: {
@@ -42,22 +43,22 @@ export const metadata: Metadata = {
     apple: '/icon.webp',
   },
   openGraph: {
-    title: 'Pomvix — AI & SaaS Product Development Partner',
+    title: 'Custom Software Development for Your Business — Pomvix',
     description:
-      'AI-powered products, SaaS applications, MVPs, and senior software engineering for startups and growing companies.',
+      'Custom web applications, SaaS platforms, and AI-powered features, designed and built by the Pomvix software development studio.',
     type: 'website',
     siteName: 'Pomvix',
     locale: 'en_US',
     url: getSiteUrl('/'),
     images: [
-      { url: '/logo.png', width: 1200, height: 630, alt: 'Pomvix software development studio' },
+      { url: '/logo.png', width: 1308, height: 487, alt: 'Pomvix — software development studio' },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Pomvix — AI & SaaS Product Development Partner',
+    title: 'Custom Software Development for Your Business — Pomvix',
     description:
-      'AI-powered products, SaaS applications, MVPs, and senior software engineering for startups and growing companies.',
+      'Custom web applications, SaaS platforms, and AI-powered features, designed and built by the Pomvix software development studio.',
     images: ['/logo.png'],
   },
 };
@@ -113,27 +114,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                   email: siteConfig.contactEmail,
                   description: siteConfig.description,
                   knowsAbout: [
-                    'Software development',
-                    'AI product development',
+                    'Custom software development',
+                    'AI development',
                     'SaaS development',
                     'MVP development',
-                    'Web applications',
+                    'Web application development',
                     'Backend development',
+                    'White-label development for agencies',
                   ],
-                  // The About page describes Pomvix as an independent practice run
-                  // by one developer; this is that operator.
-                  founder: {
-                    '@type': 'Person',
-                    '@id': `${siteConfig.url}#founder`,
-                    name: 'Yuriy Zagorulko',
-                    sameAs: ['https://github.com/YuriyZagorulko'],
-                  },
+                  areaServed: ['US', 'Western Europe'],
+                  // Pomvix is operated directly by its Founder & Lead Engineer,
+                  // who is shown on the About page.
+                  founder: { '@id': `${siteConfig.url}#founder` },
                   contactPoint: {
                     '@type': 'ContactPoint',
                     contactType: 'sales',
                     email: siteConfig.contactEmail,
                   },
                 },
+                founderJsonLd(),
                 {
                   '@type': 'WebSite',
                   '@id': `${siteConfig.url}#website`,

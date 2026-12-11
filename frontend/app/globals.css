@@ -44,10 +44,14 @@ body::before {
     230px 230px;
   mask-image: linear-gradient(to bottom, black, transparent 80%);
 }
+/* Horizontal padding only, so Tailwind's pt-/pb-/py- utilities on the same
+   element keep working (the old `padding: 0 28px` shorthand silently removed them). */
 .shell {
   max-width: 1180px;
-  margin: auto;
-  padding: 0 28px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 28px;
+  padding-right: 28px;
 }
 .eyebrow {
   color: var(--mint);
@@ -228,7 +232,8 @@ body::before {
 }
 @media (max-width: 640px) {
   .shell {
-    padding: 0 20px;
+    padding-left: 20px;
+    padding-right: 20px;
   }
   body {
     font-size: 15px;

@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/technologies',
     '/about',
     '/contact',
+    '/for-agencies',
     '/case-studies',
     ...caseStudies.map(({ slug }) => `/case-studies/${slug}`),
     ...services.map(({ slug }) => `/services/${slug}`),
